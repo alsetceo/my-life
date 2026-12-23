@@ -34,5 +34,21 @@
       "details": "Review all sections for omissions, including Uruguay and Venezuela in the country list; correct, publish and verify.",
       "status": "pending"
     }
-  ]
+  ],
+  "weeklySchedule": {
+    "startHour": 6,
+    "endHour": 22,
+    "palette": [
+      "#F2F5F0",
+      "#A4E49E",
+      "#F1A344",
+      "#FADF68",
+      "#EA338E",
+      "#8DDBD3",
+      "#C0E7FB",
+      "#EF8EBB",
+      "#E9A2F9"
+    ],
+    "blocks": []
+  }
 }
