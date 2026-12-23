@@ -29,7 +29,7 @@ function renderWeek(schedule){
     node.style.top=(from-start)/duration*100+"%";
     node.style.height=(to-from)/duration*100+"%";
     const color=schedule.palette.includes(block.color)?block.color:schedule.palette[0];
-    node.style.backgroundColor=color;
+    node.style.setProperty("--event-color",color);
     node.append(make("span",block.title,"block-title"));
     if(to-from>=45){node.append(make("span",formatTime(block.start)+" – "+formatTime(block.end),"block-time"));}
     if(to-from<45)node.classList.add("short-block");
