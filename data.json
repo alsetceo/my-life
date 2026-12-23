@@ -1,0 +1,38 @@
+{
+  "libraries": [
+    {
+      "name": "Wishlist",
+      "url": "https://alsetceo.github.io/wishlist-library/"
+    },
+    {
+      "name": "Nutrition",
+      "url": "https://alsetceo.github.io/nutrition-library/"
+    },
+    {
+      "name": "Spanish",
+      "url": "https://alsetceo.github.io/spanish-library/"
+    },
+    {
+      "name": "Hebrew",
+      "url": "https://alsetceo.github.io/hebrew-library/"
+    },
+    {
+      "name": "Cats",
+      "url": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "hebrew-vocabulary-audit",
+      "title": "Hebrew vocabulary audit",
+      "details": "Review all sections for accuracy, transliteration, omissions and Hebrew relevance; correct, publish and verify.",
+      "status": "pending"
+    },
+    {
+      "id": "spanish-vocabulary-audit",
+      "title": "Spanish vocabulary audit",
+      "details": "Review all sections for omissions, including Uruguay and Venezuela in the country list; correct, publish and verify.",
+      "status": "pending"
+    }
+  ]
+}
