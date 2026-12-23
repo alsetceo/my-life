@@ -36,7 +36,7 @@
     }
   ],
   "weeklySchedule": {
-    "startHour": 6,
+    "startHour": 4,
     "endHour": 22,
     "palette": [
       "#F2F5F0",
@@ -49,6 +49,49 @@
       "#EF8EBB",
       "#E9A2F9"
     ],
-    "blocks": []
+    "blocks": [
+      {
+        "day": "Monday",
+        "start": 270,
+        "end": 300,
+        "title": "Morning routine",
+        "color": "#EF8EBB"
+      },
+      {
+        "day": "Monday",
+        "start": 300,
+        "end": 350,
+        "title": "Exercise",
+        "color": "#A4E49E"
+      },
+      {
+        "day": "Wednesday",
+        "start": 270,
+        "end": 300,
+        "title": "Morning routine",
+        "color": "#EF8EBB"
+      },
+      {
+        "day": "Wednesday",
+        "start": 300,
+        "end": 350,
+        "title": "Exercise",
+        "color": "#A4E49E"
+      },
+      {
+        "day": "Friday",
+        "start": 270,
+        "end": 300,
+        "title": "Morning routine",
+        "color": "#EF8EBB"
+      },
+      {
+        "day": "Friday",
+        "start": 300,
+        "end": 350,
+        "title": "Exercise",
+        "color": "#A4E49E"
+      }
+    ]
   }
 }

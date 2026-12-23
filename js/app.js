@@ -30,7 +30,10 @@ function renderWeek(schedule){
     node.style.height=(to-from)/duration*100+"%";
     const color=schedule.palette.includes(block.color)?block.color:schedule.palette[0];
     node.style.backgroundColor=color;
-    node.append(make("span",block.title,"block-title"),make("span",formatTime(block.start)+" – "+formatTime(block.end),"block-time"));
+    node.append(make("span",block.title,"block-title"));
+    if(to-from>=45){node.append(make("span",formatTime(block.start)+" – "+formatTime(block.end),"block-time"));}
+    if(to-from<45)node.classList.add("short-block");
+    node.title=block.title+" · "+formatTime(block.start)+" – "+formatTime(block.end);
     node.setAttribute("aria-label",block.title+", "+formatTime(block.start)+" to "+formatTime(block.end));
     columns[dayIndex].append(node);
   }
