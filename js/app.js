@@ -27,7 +27,7 @@ function renderWeek(schedule){
     if(to<=from)continue;
     const node=make("div","","time-block");
     node.style.top=(from-start)/duration*100+"%";
-    node.style.height=(to-from)/duration*100+"%";
+    node.style.bottom=(end-to)/duration*100+"%";
     const color=schedule.palette.includes(block.color)?block.color:schedule.palette[0];
     node.style.setProperty("--event-color",color);
     node.append(make("span",block.title,"block-title"));
