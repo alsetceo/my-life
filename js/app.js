@@ -26,6 +26,8 @@ function renderWeek(schedule){
     const from=Math.max(start,block.start),to=Math.min(end,block.end);
     if(to<=from)continue;
     const node=make("div","","time-block");
+    if(from>start&&schedule.blocks.some(other=>other.day===block.day&&other.end===from&&Number.isInteger(other.start)&&other.start>=0&&other.start<from))node.classList.add("has-previous");
+    if(to<end&&schedule.blocks.some(other=>other.day===block.day&&other.start===to&&Number.isInteger(other.end)&&other.end<=1440&&other.end>to))node.classList.add("has-next");
     node.style.top=(from-start)/duration*100+"%";
     node.style.bottom=(end-to)/duration*100+"%";
     const color=schedule.palette.includes(block.color)?block.color:schedule.palette[0];
