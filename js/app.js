@@ -8,17 +8,17 @@ function renderWeek(schedule){
   const week=document.getElementById("week");
   const start=schedule.startHour*60,end=schedule.endHour*60;
   if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end>1440||end<=start)throw new Error("Invalid weekly schedule hours.");
-  const duration=end-start, height=duration/60*2;
+  const duration=end-start, height=`calc(var(--hour-height) * ${duration/60})`;
   week.append(make("div","","week-corner"));
   for(const day of days)week.append(make("h3",day,"day-heading"));
-  const gutter=make("div","","time-gutter");gutter.style.height=height+"rem";
+  const gutter=make("div","","time-gutter");gutter.style.height=height;
   for(let t=start;t<end;t+=60){
     const label=make("span",formatTime(t),"time-label");
     label.style.top=(t-start)/duration*100+"%";gutter.append(label);
   }
   week.append(gutter);
   const columns=days.map(day=>{
-    const column=make("div","","day-column");column.style.height=height+"rem";column.setAttribute("aria-label",day);week.append(column);return column;
+    const column=make("div","","day-column");column.style.height=height;column.setAttribute("aria-label",day);week.append(column);return column;
   });
   for(const block of schedule.blocks){
     const dayIndex=days.indexOf(block.day);
@@ -27,7 +27,7 @@ function renderWeek(schedule){
     if(to<=from)continue;
     const node=make("div","","time-block");
     node.style.top=(from-start)/duration*100+"%";
-    node.style.height=(to-from)/duration*100+"%";
+    node.style.bottom=(end-to)/duration*100+"%";
     const color=schedule.palette.includes(block.color)?block.color:schedule.palette[0];
     node.style.setProperty("--event-color",color);
     node.append(make("span",block.title,"block-title"));
