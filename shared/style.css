@@ -243,7 +243,7 @@ body.nutrition{--body-size:14px;--body-leading:normal;--heading-size:22px;--subh
 :where(body.wardrobe) .wardrobe-heading{display:flex;align-items:center;justify-content:space-between;gap:0.6rem;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:0.6rem}
 :where(body.wardrobe) .wardrobe-heading h2{margin:0}
 :where(body.wardrobe) .wardrobe-category h3{font-size:var(--body-size);margin:0.8rem 0 8px}
-:where(body.wardrobe) .wardrobe-category + .wardrobe-category{margin-top:24px}
+:where(body.wardrobe) .wardrobe-category + .wardrobe-category{margin-top:96px}
 :where(body.wardrobe) .wardrobe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,100%),1fr));gap:0.6rem}
 :where(body.wardrobe) .wardrobe-tile{min-width:0;display:flex;flex-direction:column;gap:4px;padding:0.5rem;background:var(--surface);border:1px solid var(--border);text-align:left;font-size:var(--body-size);border-radius:var(--control-radius);overflow-wrap:anywhere}
 :where(body.wardrobe) .wardrobe-tile:hover{border-color:var(--focus)}
