@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wardrobe</title>
-  <link rel="stylesheet" href="../shared/style.css?v=wardrobe1">
+  <link rel="stylesheet" href="../shared/style.css?v=wardrobe2">
   <script src="../shared/auth.js" defer></script>
   <script src="../shared/lists.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=2" defer></script>
 </head>
 <body class="wardrobe">
   <main class="page">
@@ -37,6 +37,7 @@
         <label for="edit-category">Category</label><span class="select-wrap"><select id="edit-category"></select></span>
         <label for="edit-color">Color</label><input id="edit-color" maxlength="100">
         <label for="edit-image">Thumbnail URL</label><input id="edit-image" type="url" maxlength="2048" placeholder="https://…">
+        <label for="edit-back-image">Back image URL (optional)</label><input id="edit-back-image" type="url" maxlength="2048" placeholder="https://…">
       </div>
       <div id="outfit-fields" hidden>
         <label for="edit-occasion">Occasion</label><input id="edit-occasion" maxlength="100">

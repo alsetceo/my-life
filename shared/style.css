@@ -260,3 +260,6 @@ body.nutrition{--body-size:14px;--body-leading:normal;--heading-size:22px;--subh
 :where(body.wardrobe) #item-editor .wardrobe-piece input{width:auto}
 :where(body.wardrobe) .wardrobe-piece .wardrobe-thumb{width:32px;flex-shrink:0}
 :where(body.wardrobe) button:disabled{opacity:0.4;cursor:default}
+
+:where(body.wardrobe) .wardrobe-thumb{position:relative}
+:where(body.wardrobe) .wardrobe-thumb .wardrobe-back-image{position:absolute;right:4px;bottom:4px;width:36%;height:35%;object-fit:contain;background:white;border:2px solid white;border-radius:var(--control-radius)}

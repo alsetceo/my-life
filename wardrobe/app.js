@@ -28,6 +28,10 @@
       img.addEventListener("error", () => { frame.replaceChildren(el("span","","Image unavailable")); });
       frame.append(img);
     } else frame.append(el("span","","No image"));
+    if (item.backImage) {
+      const inset = el("img","wardrobe-back-image"); inset.src=item.backImage; inset.alt=item.name+" (back)"; inset.loading="lazy"; inset.referrerPolicy="no-referrer";
+      inset.addEventListener("error",()=>inset.remove()); frame.append(inset);
+    }
     return frame;
   }
   function tile(group, item) {
@@ -85,9 +89,11 @@
     $("inventory-fields").hidden = group!=="inventory";
     $("outfit-fields").hidden = group!=="outfits";
     $("edit-image").disabled = group!=="inventory";
+    $("edit-back-image").disabled = group!=="inventory";
     $("edit-category").value = item?.category || categories[0];
     $("edit-color").value = item?.color || "";
     $("edit-image").value = item?.image || "";
+    $("edit-back-image").value = item?.backImage || "";
     $("edit-occasion").value = item?.occasion || "";
     const pieces = $("edit-pieces"); pieces.replaceChildren();
     if (group==="outfits") for (const piece of items.inventory) {
@@ -111,7 +117,10 @@
     if (group==="inventory") {
       const image = $("edit-image").value.trim();
       if (image && !/^https:\/\/[^\s]+$/i.test(image)) { dialogError("Use an HTTPS image URL."); return; }
+      const backImage = $("edit-back-image").value.trim();
+      if (backImage && !/^https:\/\/[^\s]+$/i.test(backImage)) { dialogError("Use an HTTPS back image URL."); return; }
       Object.assign(item,{category:$("edit-category").value,color:$("edit-color").value.trim(),image});
+      if (backImage) item.backImage=backImage;
     } else if (group==="outfits") {
       item.occasion = $("edit-occasion").value.trim();
       item.pieces = Array.from($("edit-pieces").querySelectorAll("input:checked"),box=>box.value);
