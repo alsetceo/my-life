@@ -90,22 +90,22 @@ td,th{border-bottom:1px solid var(--line)}
 :where(body.wishlist) .item.drop-before::before,:where(body.wishlist) .item.drop-after::after{content:"";height:0.1rem;background:var(--focus);position:absolute;left:0;right:0}
 :where(body.wishlist) .item.drop-before::before{top:0}
 :where(body.wishlist) .item.drop-after::after{bottom:0}
-:where(body.wishlist,body.admin,body.cats) #notice{margin:0 0 0.8rem}
-:where(body.wishlist,body.admin) dialog{width:min(336px,calc(100vw - 1.6rem));border:1px solid var(--border);border-radius:var(--panel-radius);padding:1.2rem;color:inherit;background:var(--surface)}
-:where(body.wishlist,body.admin) dialog::backdrop{background:#0003}
-:where(body.wishlist,body.admin) .dialog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem}
-:where(body.wishlist,body.admin) .dialog-header h2{margin:0}
-:where(body.wishlist,body.admin) .close-button{background:transparent;border:0;font-size:1.2rem;line-height:1;width:1.4rem;height:1.4rem;padding:0;color:var(--muted)}
-:where(body.wishlist,body.admin) #item-editor label{display:block;font-size:0.65rem;margin:0.6rem 0 4px}
-:where(body.wishlist,body.admin) #item-editor input,:where(body.wishlist,body.admin) #item-editor select,:where(body.wishlist,body.admin) #item-editor .select-wrap,:where(body.wishlist,body.admin) #item-editor textarea{width:100%}
-:where(body.wishlist,body.admin) #item-editor textarea{resize:vertical;display:block}
+:where(body.wishlist,body.admin,body.cats,body.wardrobe) #notice{margin:0 0 0.8rem}
+:where(body.wishlist,body.admin,body.wardrobe) dialog{width:min(336px,calc(100vw - 1.6rem));border:1px solid var(--border);border-radius:var(--panel-radius);padding:1.2rem;color:inherit;background:var(--surface)}
+:where(body.wishlist,body.admin,body.wardrobe) dialog::backdrop{background:#0003}
+:where(body.wishlist,body.admin,body.wardrobe) .dialog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem}
+:where(body.wishlist,body.admin,body.wardrobe) .dialog-header h2{margin:0}
+:where(body.wishlist,body.admin,body.wardrobe) .close-button{background:transparent;border:0;font-size:1.2rem;line-height:1;width:1.4rem;height:1.4rem;padding:0;color:var(--muted)}
+:where(body.wishlist,body.admin,body.wardrobe) #item-editor label{display:block;font-size:0.65rem;margin:0.6rem 0 4px}
+:where(body.wishlist,body.admin,body.wardrobe) #item-editor input,:where(body.wishlist,body.admin,body.wardrobe) #item-editor select,:where(body.wishlist,body.admin,body.wardrobe) #item-editor .select-wrap,:where(body.wishlist,body.admin,body.wardrobe) #item-editor textarea{width:100%}
+:where(body.wishlist,body.admin,body.wardrobe) #item-editor textarea{resize:vertical;display:block}
 :where(body.wishlist,body.admin) .note-dot{width:6px;height:6px;border-radius:50%;background:#888;flex:0 0 6px}
 :where(body.wishlist,body.admin) .menu-actions{display:flex;gap:0.4rem;margin-top:0.8rem}
 :where(body.wishlist,body.admin) .menu-actions button:disabled{opacity:0.4;cursor:default}
-:where(body.wishlist,body.admin) .dialog-footer{display:flex;justify-content:space-between;gap:0.6rem;align-items:center;margin-top:1.2rem}
-:where(body.wishlist,body.admin) .delete-button{background:transparent;padding-inline:0}
-:where(body.wishlist,body.admin) .primary-button{background:var(--text);color:var(--surface);padding-inline:16px}
-:where(body.wishlist,body.admin,body.cats) .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:where(body.wishlist,body.admin,body.wardrobe) .dialog-footer{display:flex;justify-content:space-between;gap:0.6rem;align-items:center;margin-top:1.2rem}
+:where(body.wishlist,body.admin,body.wardrobe) .delete-button{background:transparent;padding-inline:0}
+:where(body.wishlist,body.admin,body.wardrobe) .primary-button{background:var(--text);color:var(--surface);padding-inline:16px}
+:where(body.wishlist,body.admin,body.cats,body.wardrobe) .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:752px){
 :where(body.wishlist) .core-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -237,3 +237,26 @@ body.nutrition{--body-size:14px;--body-leading:normal;--heading-size:22px;--subh
 :where(body.cats) textarea{width:100%;min-height:5rem;resize:vertical;font-size:var(--body-size)}
 @media(max-width:1056px){:where(body.cats) .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:496px){:where(body.cats) .cat-grid{grid-template-columns:1fr;gap:0.7rem}}
+
+/* Wardrobe: thumbnail inventory and outfits. */
+:where(body.wardrobe) .wardrobe-section{margin-bottom:1.6rem}
+:where(body.wardrobe) .wardrobe-heading{display:flex;align-items:center;justify-content:space-between;gap:0.6rem;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:0.6rem}
+:where(body.wardrobe) .wardrobe-heading h2{margin:0}
+:where(body.wardrobe) .wardrobe-category h3{font-size:var(--body-size);margin:0.8rem 0 8px}
+:where(body.wardrobe) .wardrobe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:0.6rem}
+:where(body.wardrobe) .wardrobe-tile{min-width:0;display:flex;flex-direction:column;gap:4px;padding:0.5rem;background:var(--surface);border:1px solid var(--border);text-align:left;font-size:var(--body-size);border-radius:var(--control-radius);overflow-wrap:anywhere}
+:where(body.wardrobe) .wardrobe-tile:hover{border-color:var(--focus)}
+:where(body.wardrobe) .wardrobe-thumb{aspect-ratio:4/5;background:var(--input-bg);width:100%;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:var(--control-size);text-align:center}
+:where(body.wardrobe) .wardrobe-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+:where(body.wardrobe) .wardrobe-name{font-weight:500}
+:where(body.wardrobe) .wardrobe-meta,:where(body.wardrobe) .wardrobe-empty{color:var(--muted)}
+:where(body.wardrobe) .wardrobe-outfits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0.6rem}
+:where(body.wardrobe) .wardrobe-outfit-pieces{display:flex;gap:0.4rem;flex-wrap:wrap;width:100%;margin-top:4px}
+:where(body.wardrobe) .wardrobe-mini{width:64px;font-size:var(--control-size)}
+:where(body.wardrobe) .wardrobe-missing{display:grid;gap:4px}
+:where(body.wardrobe) .wardrobe-missing .wardrobe-tile{border:0;border-bottom:1px solid var(--line);border-radius:0;padding-inline:0}
+:where(body.wardrobe) #piece-field{margin:0.6rem 0 0;border:1px solid var(--border);border-radius:var(--control-radius);padding:8px;max-height:240px;overflow:auto}
+:where(body.wardrobe) #item-editor .wardrobe-piece{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+:where(body.wardrobe) #item-editor .wardrobe-piece input{width:auto}
+:where(body.wardrobe) .wardrobe-piece .wardrobe-thumb{width:32px;flex-shrink:0}
+:where(body.wardrobe) button:disabled{opacity:0.4;cursor:default}

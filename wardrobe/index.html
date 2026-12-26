@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wardrobe</title>
+  <link rel="stylesheet" href="../shared/style.css?v=wardrobe1">
+  <script src="../shared/auth.js" defer></script>
+  <script src="../shared/lists.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="wardrobe">
+  <main class="page">
+    <header class="page-header"><h1>Wardrobe</h1></header>
+    <p id="notice" role="alert" hidden></p>
+    <div id="wardrobe" hidden>
+      <section class="wardrobe-section" aria-labelledby="inventory-title">
+        <div class="wardrobe-heading"><h2 id="inventory-title">Inventory</h2><button type="button" id="add-inventory">+ Add item</button></div>
+        <div id="inventory"></div>
+      </section>
+      <section class="wardrobe-section" aria-labelledby="outfits-title">
+        <div class="wardrobe-heading"><h2 id="outfits-title">Outfits</h2><button type="button" id="add-outfits">+ Add outfit</button></div>
+        <div id="outfits" class="wardrobe-outfits"></div>
+      </section>
+      <section class="wardrobe-section" aria-labelledby="missing-title">
+        <div class="wardrobe-heading"><h2 id="missing-title">Missing basics</h2><button type="button" id="add-missing">+ Add item</button></div>
+        <div id="missing" class="wardrobe-missing"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="item-menu" aria-labelledby="menu-title">
+    <form id="item-editor">
+      <div class="dialog-header"><h2 id="menu-title"></h2><button type="button" class="close-button" id="close-menu" aria-label="Close">×</button></div>
+      <p id="dialog-notice" role="alert" hidden></p>
+      <label for="edit-name">Name</label><input id="edit-name" required maxlength="200">
+      <div id="inventory-fields" hidden>
+        <label for="edit-category">Category</label><span class="select-wrap"><select id="edit-category"></select></span>
+        <label for="edit-color">Color</label><input id="edit-color" maxlength="100">
+        <label for="edit-image">Thumbnail URL</label><input id="edit-image" type="url" maxlength="2048" placeholder="https://…">
+      </div>
+      <div id="outfit-fields" hidden>
+        <label for="edit-occasion">Occasion</label><input id="edit-occasion" maxlength="100">
+        <fieldset id="piece-field"><legend>Wardrobe pieces</legend><div id="edit-pieces"></div></fieldset>
+      </div>
+      <label for="edit-note">Notes</label><textarea id="edit-note" rows="3" maxlength="1000"></textarea>
+      <div class="dialog-footer"><button type="button" class="delete-button" id="delete-item">Remove</button><button type="submit" class="primary-button">Save</button></div>
+    </form>
+  </dialog>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>
