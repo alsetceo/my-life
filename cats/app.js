@@ -52,6 +52,7 @@
 
   function statusColor(record, key, fallback) {
     if (record[key] === null) return "unset";
+    if (key === "appointmentScheduled" && record.appointmentScheduled === true) return "stocked";
     if (record.dentalNeeded === true) {
       return record.appointmentScheduled === true ? "stocked" : "needed";
     }
