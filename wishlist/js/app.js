@@ -1,8 +1,6 @@
 (() => {
   "use strict";
-  const API = "https://library-api.alsetceo.workers.dev";
-  const SESSION_KEY = "library-api:session";
-  let token = "";
+  const auth = window.LibraryAuth;
   let revision = "";
   let saving = false;
   let pending = false;
@@ -36,10 +34,9 @@
       node.textContent = message;
       node.hidden = !message;
       if (signIn) {
-        const button = el("button", "", "Sign in with GitHub");
-        button.type = "button";
-        button.addEventListener("click", () => location.assign(API + "/auth/start?library=wishlist&fresh=1"));
-        node.append(" ", button);
+        const link = el("a", "", "Sign in on My Life");
+        link.href = auth.dashboard;
+        node.append(" ", link);
       } else if (retry) {
         const button = el("button", "", "Retry save");
         button.type = "button";
@@ -53,37 +50,7 @@
     }
   }
 
-  function loadSession() {
-    const fragment = new URLSearchParams(location.hash.slice(1));
-    const received = fragment.get("library_session");
-    if (received) {
-      token = received;
-      history.replaceState(null, "", location.pathname + location.search);
-      try { sessionStorage.setItem(SESSION_KEY, token); } catch (_) {}
-    } else {
-      try { token = sessionStorage.getItem(SESSION_KEY) || ""; } catch (_) {}
-    }
-  }
-
-  function clearSession() {
-    token = "";
-    try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
-  }
-
-  async function request(method, body) {
-    const response = await fetch(API + "/api/wishlist", {
-      method, cache: "no-store",
-      headers: { Authorization: "Bearer " + token, ...(body ? { "Content-Type": "application/json" } : {}) },
-      ...(body ? { body: JSON.stringify(body) } : {})
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      const reason = Error(result.error || "Unable to connect to GitHub.");
-      reason.status = response.status;
-      throw reason;
-    }
-    return result;
-  }
+  const request = (method, body) => auth.request("/api/wishlist", method, body);
 
   function newId() {
     return typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -115,7 +82,7 @@
 
   // Update immediately; only GitHub's confirmed SHA advances the save revision.
   function commit(next, message) {
-    if (!revision || !token) return false;
+    if (!revision || !auth.hasSession()) return false;
     items = next;
     pending = true;
     window.addEventListener("beforeunload", warnUnsaved);
@@ -126,7 +93,7 @@
   }
 
   async function flushSaves() {
-    if (saving || !pending || saveBlocked || !token) return;
+    if (saving || !pending || saveBlocked || !auth.hasSession()) return;
     saving = true;
     try {
       while (pending) {
@@ -143,7 +110,7 @@
       pending = true;
       saveBlocked = true;
       if (reason.status === 401) {
-        clearSession();
+        auth.clear();
         error("Session expired. Unsaved changes are in this tab only. Signing in again will reload the library.", true);
       } else if (reason.status === 409) {
         error("GitHub changed elsewhere. Your changes are not saved. Keep this tab open; reloading will discard unsaved changes.");
@@ -416,13 +383,12 @@
   });
 
   async function init() {
-    loadSession();
     error("Loading your library…");
     const response = await fetch("./data.json", { cache: "no-store" });
     if (!response.ok) throw Error("Unable to load library categories.");
     const initial = await response.json();
     categories = initial.categories;
-    if (!token) {
+    if (!auth.hasSession()) {
       error("Sign in to access your saved library.", true);
       return;
     }
@@ -435,7 +401,7 @@
       render();
     } catch (reason) {
       if (reason.status === 401) {
-        clearSession();
+        auth.clear();
         error("Sign in to access your saved library.", true);
       } else {
         error(reason.message || "Unable to load your saved library.");

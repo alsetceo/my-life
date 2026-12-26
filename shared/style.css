@@ -24,6 +24,8 @@ td,th{border-bottom:1px solid var(--line)}
 @media(max-width:496px){.page{padding:1.4rem 1.2rem 2rem}}
 
 /* Dashboard and weekly calendar. */
+:where(body.dashboard) .page-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+:where(body.dashboard) #account{flex-shrink:0;color:var(--muted)}
 :where(body.dashboard) h2{line-height:1.3;margin:0 0 0.6rem}
 :where(body.dashboard) .dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.9rem}
 :where(body.dashboard) .panel{min-width:0;padding:0.8rem;border:1px solid var(--border);border-radius:var(--panel-radius);background:var(--surface)}
