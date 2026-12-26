@@ -1,10 +1,7 @@
 (() => {
   "use strict";
   const auth = window.LibraryAuth;
-  let revision = "";
-  let saving = false;
-  let pending = false;
-  let saveBlocked = false;
+  const {el, newId, handle, persistence} = window.LibraryLists;
   const CATCHALL = "catchall";
   const DISCONTINUED = "discontinued";
   const isSecondary = id => id === CATCHALL || id === DISCONTINUED;
@@ -15,13 +12,6 @@
   let editing = null;
   let lastHandle = null;
   let suppressClickUntil = 0;
-
-  const el = (tag, className, text) => {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  };
 
   function notify(message) {
     $("announcement").textContent = message;
@@ -41,20 +31,14 @@
         const button = el("button", "", "Retry save");
         button.type = "button";
         button.addEventListener("click", () => {
-          saveBlocked = false;
-          error("");
-          void flushSaves();
+          store.retry();
         });
         node.append(" ", button);
       }
     }
   }
 
-  const request = (method, body) => auth.request("/api/wishlist", method, body);
-
-  function newId() {
-    return typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
-  }
+  const store = persistence({library: "wishlist", snapshot: copy, error, notify});
 
   function normalize(raw) {
     const normalized = {};
@@ -74,54 +58,12 @@
     return normalized;
   }
 
-  function warnUnsaved(event) {
-    if (!saving && !pending) return;
-    event.preventDefault();
-    event.returnValue = "";
-  }
-
-  // Update immediately; only GitHub's confirmed SHA advances the save revision.
   function commit(next, message) {
-    if (!revision || !auth.hasSession()) return false;
+    if (!store.canEdit()) return false;
     items = next;
-    pending = true;
-    window.addEventListener("beforeunload", warnUnsaved);
     render();
-    if (message) notify(message + ". Saving to GitHub.");
-    if (!saveBlocked) void flushSaves();
+    store.changed(message);
     return true;
-  }
-
-  async function flushSaves() {
-    if (saving || !pending || saveBlocked || !auth.hasSession()) return;
-    saving = true;
-    try {
-      while (pending) {
-        // Edits during this request are included in the next snapshot, never sent concurrently.
-        pending = false;
-        const snapshot = copy();
-        const result = await request("PUT", { data: { items: snapshot }, sha: revision });
-        if (!result.sha) throw Error("Save could not be verified.");
-        revision = result.sha;
-      }
-      error("");
-      notify("Changes saved to GitHub.");
-    } catch (reason) {
-      pending = true;
-      saveBlocked = true;
-      if (reason.status === 401) {
-        auth.clear();
-        error("Session expired. Unsaved changes are in this tab only. Signing in again will reload the library.", true);
-      } else if (reason.status === 409) {
-        error("GitHub changed elsewhere. Your changes are not saved. Keep this tab open; reloading will discard unsaved changes.");
-      } else {
-        error("Your changes have not been saved to GitHub. Keep this tab open and retry.", false, true);
-      }
-      notify("Changes are not saved.");
-    } finally {
-      saving = false;
-      if (!pending) window.removeEventListener("beforeunload", warnUnsaved);
-    }
   }
 
   function copy() {
@@ -187,27 +129,18 @@
   function makeItem(item) {
     const row = el("li", "item");
     row.dataset.id = item.id;
-    const handle = el("button", "drag-handle");
-    handle.type = "button";
-    handle.draggable = true;
-    handle.setAttribute("aria-label", "Move or edit " + item.name);
-    handle.title = "Drag to reorder or move; click to edit";
-    const grip = el("span", "grip");
-    grip.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 6; i++) grip.append(el("i"));
-    handle.append(grip);
-    handle.addEventListener("click", () => {
-      if (Date.now() >= suppressClickUntil) openMenu(item.id, handle);
+    const dragButton = handle(item.name, {
+      click: () => { if (Date.now() >= suppressClickUntil) openMenu(item.id, dragButton); },
+      dragstart: event => {
+        dragged = item.id;
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", item.id);
+        if (typeof event.dataTransfer.setDragImage === "function") event.dataTransfer.setDragImage(row, 12, 20);
+        row.classList.add("dragging");
+      },
+      dragend: endDrag
     });
-    handle.addEventListener("dragstart", event => {
-      dragged = item.id;
-      event.dataTransfer.effectAllowed = "move";
-      event.dataTransfer.setData("text/plain", item.id);
-      if (typeof event.dataTransfer.setDragImage === "function") event.dataTransfer.setDragImage(row, 12, 20);
-      row.classList.add("dragging");
-    });
-    handle.addEventListener("dragend", endDrag);
-    row.append(handle, el("span", "item-name", item.name));
+    row.append(dragButton, el("span", "item-name", item.name));
     if (item.note) {
       const dot = el("span", "note-dot");
       dot.setAttribute("role", "img");
@@ -393,10 +326,7 @@
       return;
     }
     try {
-      const result = await request("GET");
-      if (!result.sha || !result.data?.items) throw Error("Saved data is invalid.");
-      revision = result.sha;
-      items = normalize(result.data.items);
+      items = normalize(await store.load());
       error("");
       render();
     } catch (reason) {

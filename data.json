@@ -19,6 +19,18 @@
     {
       "name": "Cats",
       "url": null
+    },
+    {
+      "name": "Admin",
+      "url": "./admin/"
+    },
+    {
+      "name": "Routines",
+      "url": "./routines/"
+    },
+    {
+      "name": "Finance",
+      "url": "./finance/"
     }
   ],
   "tasks": [
