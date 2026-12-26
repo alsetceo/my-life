@@ -50,7 +50,16 @@
     store.changed("Notes updated");
   }
 
-  function statusField(id, name, key, label, options) {
+  function statusColor(record, key, fallback) {
+    if (record[key] === null) return "unset";
+    if (record.dentalNeeded === true) {
+      return record.appointmentScheduled === true ? "priority" : "needed";
+    }
+    if (record.dentalNeeded === false && record.appointmentScheduled !== null) return "purchased";
+    return fallback;
+  }
+
+  function statusField(id, name, key, label, options, refresh) {
     const row = el("div","cat-field");
     const fieldId = id + "-" + key;
     const title = el("label","",label);
@@ -62,7 +71,7 @@
     function update() {
       const [,text,color] = states.find(([value]) => value === items[id][key]);
       button.textContent = text;
-      button.className = "tag " + color;
+      button.className = "tag " + statusColor(items[id], key, color);
       button.setAttribute("aria-label", name + " " + label + ": " + text + ". Click to switch.");
     }
     update();
@@ -73,11 +82,11 @@
       }
       const index = states.findIndex(([value]) => value === items[id][key]);
       items[id][key] = states[(index + 1) % states.length][0];
-      update();
+      refresh();
       store.changed(name + ": " + label + " updated");
     });
     row.append(title,button);
-    return row;
+    return {row, update};
   }
 
   function card(name) {
@@ -87,8 +96,9 @@
     heading.id = "title-" + id;
     section.setAttribute("aria-labelledby",heading.id);
     const dental = el("h3","cat-subheading","Dental");
-    const needed = statusField(id,name,"dentalNeeded","Cleaning needed",[[true,"Needed","priority"],[false,"Not needed","purchased"]]);
-    const appointment = statusField(id,name,"appointmentScheduled","Appointment",[[true,"Scheduled","purchased"],[false,"Not scheduled","priority"]]);
+    const refresh = () => { needed.update(); appointment.update(); };
+    const needed = statusField(id,name,"dentalNeeded","Cleaning needed",[[true,"Needed","priority"],[false,"Not needed","purchased"]],refresh);
+    const appointment = statusField(id,name,"appointmentScheduled","Appointment",[[true,"Scheduled","purchased"],[false,"Not scheduled","priority"]],refresh);
     const noteLabel = el("label","cat-notes-label","Notes");
     noteLabel.htmlFor = id + "-notes";
     const notes = el("textarea");
@@ -103,7 +113,7 @@
       draftTimers.set(id,setTimeout(() => saveNotes(id,notes),650));
     });
     notes.addEventListener("blur", () => saveNotes(id,notes));
-    section.append(heading,dental,needed,appointment,noteLabel,notes);
+    section.append(heading,dental,needed.row,appointment.row,noteLabel,notes);
     return section;
   }
 

@@ -231,6 +231,7 @@ body.nutrition{--body-size:14px;--body-leading:normal;--heading-size:22px;--subh
 :where(body.cats) .cat-card{gap:8px}
 :where(body.cats) .cat-subheading{font-size:var(--body-size);font-weight:600;margin:0}
 :where(body.cats) .cat-field{display:flex;align-items:center;justify-content:space-between;gap:8px}
+:where(body.cats) .tag.needed{background:#f8e3e3;color:#963d3d}
 :where(body.cats) .tag.unset{background:var(--input-bg);color:var(--muted)}
 :where(body.cats) .cat-notes-label{margin-top:4px;font-weight:600}
 :where(body.cats) textarea{width:100%;min-height:5rem;resize:vertical;font-size:var(--body-size)}
