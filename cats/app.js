@@ -53,8 +53,9 @@
   function statusColor(record, key, fallback) {
     if (record[key] === null) return "unset";
     if (record.dentalNeeded === true) {
-      return record.appointmentScheduled === true ? "priority" : "needed";
+      return record.appointmentScheduled === true ? "stocked" : "needed";
     }
+    if (record.dentalNeeded === "monitor") return "priority";
     if (record.dentalNeeded === false && record.appointmentScheduled !== null) return "purchased";
     return fallback;
   }
@@ -97,7 +98,7 @@
     section.setAttribute("aria-labelledby",heading.id);
     const dental = el("h3","cat-subheading","Dental");
     const refresh = () => { needed.update(); appointment.update(); };
-    const needed = statusField(id,name,"dentalNeeded","Cleaning needed",[[true,"Needed","priority"],[false,"Not needed","purchased"]],refresh);
+    const needed = statusField(id,name,"dentalNeeded","Cleaning needed",[[true,"Needed","needed"],["monitor","Monitor","priority"],[false,"Not needed","purchased"]],refresh);
     const appointment = statusField(id,name,"appointmentScheduled","Appointment",[[true,"Scheduled","purchased"],[false,"Not scheduled","priority"]],refresh);
     const noteLabel = el("label","cat-notes-label","Notes");
     noteLabel.htmlFor = id + "-notes";
@@ -124,7 +125,7 @@
       items = await store.load();
       for (const name of names) {
         const record = items[name.toLowerCase()];
-        if (!record || ![null,true,false].includes(record.dentalNeeded) || ![null,true,false].includes(record.appointmentScheduled) || typeof record.notes !== "string") throw Error("Saved data is invalid.");
+        if (!record || ![null,true,false,"monitor"].includes(record.dentalNeeded) || ![null,true,false].includes(record.appointmentScheduled) || typeof record.notes !== "string") throw Error("Saved data is invalid.");
       }
       $("cats").replaceChildren(...names.map(card));
       error("");
