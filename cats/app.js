@@ -55,29 +55,28 @@
     const fieldId = id + "-" + key;
     const title = el("label","",label);
     title.htmlFor = fieldId;
-    const wrap = el("span","select-wrap");
-    const select = el("select");
-    select.id = fieldId;
-    select.setAttribute("aria-label", name + " " + label);
-    for (const [value, text] of [["","Not set"],...options]) {
-      const option = el("option","",text);
-      option.value = value;
-      select.append(option);
+    const states = [[null,"Not set","unset"],...options];
+    const button = el("button","tag");
+    button.type = "button";
+    button.id = fieldId;
+    function update() {
+      const [,text,color] = states.find(([value]) => value === items[id][key]);
+      button.textContent = text;
+      button.className = "tag " + color;
+      button.setAttribute("aria-label", name + " " + label + ": " + text + ". Click to switch.");
     }
-    select.value = items[id][key] === null ? "" : String(items[id][key]);
-    select.addEventListener("change", () => {
+    update();
+    button.addEventListener("click", () => {
       if (!store.canEdit()) {
-        select.value = items[id][key] === null ? "" : String(items[id][key]);
         error("Session expired. Sign in again to update statuses.", true);
         return;
       }
-      const value = select.value === "" ? null : select.value === "true";
-      if (value === items[id][key]) return;
-      items[id][key] = value;
+      const index = states.findIndex(([value]) => value === items[id][key]);
+      items[id][key] = states[(index + 1) % states.length][0];
+      update();
       store.changed(name + ": " + label + " updated");
     });
-    wrap.append(select);
-    row.append(title,wrap);
+    row.append(title,button);
     return row;
   }
 
@@ -88,8 +87,8 @@
     heading.id = "title-" + id;
     section.setAttribute("aria-labelledby",heading.id);
     const dental = el("h3","cat-subheading","Dental");
-    const needed = statusField(id,name,"dentalNeeded","Cleaning needed",[["true","Needed"],["false","Not needed"]]);
-    const appointment = statusField(id,name,"appointmentScheduled","Appointment",[["true","Scheduled"],["false","Not scheduled"]]);
+    const needed = statusField(id,name,"dentalNeeded","Cleaning needed",[[true,"Needed","priority"],[false,"Not needed","purchased"]]);
+    const appointment = statusField(id,name,"appointmentScheduled","Appointment",[[true,"Scheduled","purchased"],[false,"Not scheduled","priority"]]);
     const noteLabel = el("label","cat-notes-label","Notes");
     noteLabel.htmlFor = id + "-notes";
     const notes = el("textarea");
