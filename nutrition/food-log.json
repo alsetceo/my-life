@@ -1,0 +1,213 @@
+{
+  "entries": [
+    {
+      "id": "2026-12-25-breakfast-01",
+      "date": "2026-12-25",
+      "meal": "breakfast",
+      "food": "Eggs",
+      "quantity": "2 large",
+      "calories": 144,
+      "protein": 12.6,
+      "estimated": true,
+      "notes": "Assumed large eggs; standard nutrition estimate."
+    },
+    {
+      "id": "2026-12-25-breakfast-02",
+      "date": "2026-12-25",
+      "meal": "breakfast",
+      "food": "Dave's Killer Bread White Bread Done Right, toasted",
+      "quantity": "1 slice",
+      "calories": 110,
+      "protein": 4,
+      "estimated": true,
+      "notes": "Manufacturer nutrition for regular slice (40 g); assumed regular rather than thin-sliced.",
+      "source": "https://www.daveskillerbread.com/nutrition"
+    },
+    {
+      "id": "2026-12-25-breakfast-03",
+      "date": "2026-12-25",
+      "meal": "breakfast",
+      "food": "Avocado oil spray",
+      "quantity": "4 g",
+      "calories": 36,
+      "protein": 0,
+      "estimated": true,
+      "notes": "Calculated assuming 4 g pure oil."
+    },
+    {
+      "id": "2026-12-25-breakfast-04",
+      "date": "2026-12-25",
+      "meal": "breakfast",
+      "food": "Low-calorie butter spray",
+      "quantity": "5 calories worth",
+      "calories": 5,
+      "protein": 0,
+      "estimated": false,
+      "notes": "Calories supplied by user; protein assumed negligible."
+    },
+    {
+      "id": "2026-12-25-breakfast-05",
+      "date": "2026-12-25",
+      "meal": "breakfast",
+      "food": "Green olives",
+      "quantity": "Approximately 5 olives",
+      "calories": 25,
+      "protein": 0.2,
+      "estimated": true,
+      "notes": "Estimated quantity and nutrition; brand and size unspecified."
+    },
+    {
+      "id": "2026-12-25-smoothie-01",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Frozen banana",
+      "quantity": "Approximately 2/3 cup",
+      "calories": 70,
+      "protein": 0.9,
+      "estimated": true,
+      "notes": "Revised provisional estimate assuming approximately 79 g of loosely packed frozen banana chunks; actual weight unknown.",
+      "group": "Smoothie"
+    },
+    {
+      "id": "2026-12-25-smoothie-02",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Frozen wild blueberries",
+      "quantity": "1 cup",
+      "calories": 80,
+      "protein": 1,
+      "estimated": true,
+      "notes": "Generic frozen wild blueberry estimate.",
+      "group": "Smoothie"
+    },
+    {
+      "id": "2026-12-25-smoothie-03",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Silk soy milk",
+      "quantity": "1 1/4 cups",
+      "calories": 100,
+      "protein": 10,
+      "estimated": false,
+      "notes": "User-confirmed label: 80 calories and 8 g protein per cup.",
+      "group": "Smoothie"
+    },
+    {
+      "id": "2026-12-25-smoothie-04",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Peanut butter powder",
+      "quantity": "1 tablespoon",
+      "calories": 30,
+      "protein": 3,
+      "estimated": true,
+      "notes": "Generic powdered peanut butter estimate.",
+      "group": "Smoothie"
+    },
+    {
+      "id": "2026-12-25-snack-01",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Coffee biscuits",
+      "quantity": "Approximately 200 calories worth",
+      "calories": 200,
+      "protein": 2,
+      "estimated": true,
+      "notes": "User-estimated calories; protein estimated from typical sweet coffee biscuits."
+    },
+    {
+      "id": "2026-12-25-snack-02",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Bloomin’ onion",
+      "quantity": "Unspecified portion (provisionally about 1/8 of a large appetizer)",
+      "calories": 240,
+      "protein": 3,
+      "estimated": true,
+      "notes": "Highly uncertain portion and recipe; provisional estimate."
+    },
+    {
+      "id": "2026-12-25-snack-03",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Chocolate soy milk",
+      "quantity": "Approximately 1/2 cup",
+      "calories": 75,
+      "protein": 4,
+      "estimated": true,
+      "notes": "Assumed refrigerated Silk Chocolate Soymilk: 150 calories and 8 g protein per cup.",
+      "source": "https://www.silk.com/plant-based-products/soymilk/chocolate-soymilk/"
+    },
+    {
+      "id": "2026-12-25-snack-04",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Coke Zero",
+      "quantity": "1 drink, volume unspecified",
+      "calories": 0,
+      "protein": 0,
+      "estimated": true,
+      "notes": "Zero-calorie beverage assumed.",
+      "group": "Coke Zero cocktail"
+    },
+    {
+      "id": "2026-12-25-snack-05",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Strawberry syrup",
+      "quantity": "Approximately 2 teaspoons",
+      "calories": 35,
+      "protein": 0,
+      "estimated": true,
+      "notes": "Assumed regular sweetened syrup; brand unspecified.",
+      "group": "Coke Zero cocktail"
+    },
+    {
+      "id": "2026-12-25-snack-06",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Baileys Original Irish Cream",
+      "quantity": "Unspecified amount (estimated 1 fl oz)",
+      "calories": 93,
+      "protein": 0.8,
+      "estimated": true,
+      "notes": "Provisional pour; manufacturer lists 314 calories and 2.8 g protein per 100 ml.",
+      "source": "https://www.baileys.com/en-us/products/baileys-original-irish-cream",
+      "group": "Coke Zero cocktail"
+    },
+    {
+      "id": "2026-12-25-snack-07",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Vanilla vodka",
+      "quantity": "Splash (estimated 1/2 fl oz)",
+      "calories": 32,
+      "protein": 0,
+      "estimated": true,
+      "notes": "Assumed standard 40% ABV vodka; amount and brand unspecified.",
+      "group": "Coke Zero cocktail"
+    },
+    {
+      "id": "2026-12-25-snack-08",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Bloomin’ onion",
+      "quantity": "2 bites",
+      "calories": 60,
+      "protein": 0.8,
+      "estimated": true,
+      "notes": "Additional two bites; provisional portion and nutrition estimate."
+    },
+    {
+      "id": "2026-12-25-snack-09",
+      "date": "2026-12-25",
+      "meal": "snack",
+      "food": "Potato chips",
+      "quantity": "1 bag",
+      "calories": 160,
+      "protein": 2,
+      "estimated": true,
+      "notes": "Calories confirmed by user; protein estimated."
+    }
+  ]
+}

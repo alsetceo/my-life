@@ -2,19 +2,19 @@
   "libraries": [
     {
       "name": "Wishlist",
-      "url": "https://alsetceo.github.io/wishlist-library/"
+      "url": "./wishlist/"
     },
     {
       "name": "Nutrition",
-      "url": "https://alsetceo.github.io/nutrition-library/"
+      "url": "./nutrition/"
     },
     {
       "name": "Spanish",
-      "url": "https://alsetceo.github.io/spanish-library/"
+      "url": "./spanish/"
     },
     {
       "name": "Hebrew",
-      "url": "https://alsetceo.github.io/hebrew-library/"
+      "url": "./hebrew/"
     },
     {
       "name": "Cats",

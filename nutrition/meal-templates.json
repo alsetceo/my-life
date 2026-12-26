@@ -1,0 +1,144 @@
+{
+  "templates": [
+    {
+      "name": "Two main meals + smoothie",
+      "items": [
+        [
+          "Morning coffee",
+          100,
+          5
+        ],
+        [
+          "Protein smoothie",
+          250,
+          25
+        ],
+        [
+          "Traditional breakfast plate",
+          350,
+          20
+        ],
+        [
+          "Protein-based snack",
+          150,
+          10
+        ],
+        [
+          "Balanced savory meal",
+          450,
+          30
+        ],
+        [
+          "Balanced savory meal",
+          500,
+          35
+        ]
+      ]
+    },
+    {
+      "name": "Two main meals, no smoothie",
+      "items": [
+        [
+          "Morning coffee",
+          100,
+          5
+        ],
+        [
+          "High-protein breakfast plate",
+          400,
+          25
+        ],
+        [
+          "Balanced savory meal",
+          450,
+          35
+        ],
+        [
+          "Protein-based snack",
+          300,
+          25
+        ],
+        [
+          "Balanced savory meal",
+          550,
+          35
+        ]
+      ]
+    },
+    {
+      "name": "One main meal + smoothie",
+      "items": [
+        [
+          "Morning coffee",
+          100,
+          5
+        ],
+        [
+          "Protein smoothie",
+          300,
+          25
+        ],
+        [
+          "Traditional breakfast plate",
+          400,
+          25
+        ],
+        [
+          "Protein-based snack",
+          200,
+          15
+        ],
+        [
+          "Substantial balanced savory meal",
+          600,
+          40
+        ],
+        [
+          "Additional protein-based snack",
+          200,
+          15
+        ]
+      ]
+    },
+    {
+      "name": "One main meal, no smoothie",
+      "items": [
+        [
+          "Morning coffee",
+          100,
+          5
+        ],
+        [
+          "Breakfast plate",
+          400,
+          25
+        ],
+        [
+          "Protein snack",
+          200,
+          15
+        ],
+        [
+          "Protein snack",
+          200,
+          15
+        ],
+        [
+          "Balanced savory meal",
+          600,
+          40
+        ],
+        [
+          "Protein snack",
+          200,
+          15
+        ],
+        [
+          "Additional snack",
+          100,
+          5
+        ]
+      ]
+    }
+  ]
+}

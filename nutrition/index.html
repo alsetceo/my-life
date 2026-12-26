@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Food Library</title><link rel="stylesheet" href="../shared/style.css"><body class="nutrition"><header>Food Library</header><aside aria-label="Navigation"><a href="#templates" data-page="templates">Templates</a><a href="#food" data-page="food">Food</a><a href="#tracker" data-page="tracker">Tracker</a></aside><main><h1 id="page-title">Templates</h1><section id="templates-page"><div id="templates">Loading templates…</div></section><section id="food-page" hidden></section><section id="tracker-page" hidden></section></main><script>function navigate(){const page=['templates','food','tracker'].includes(location.hash.slice(1))?location.hash.slice(1):'templates';document.querySelectorAll('aside a').forEach(a=>{a.classList.toggle('active',a.dataset.page===page);if(a.dataset.page===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});for(const p of ['templates','food','tracker'])document.getElementById(p+'-page').hidden=p!==page;document.getElementById('page-title').textContent=page[0].toUpperCase()+page.slice(1)}window.addEventListener('hashchange',navigate);navigate()</script><script>fetch('./meal-templates.json').then(r=>{if(!r.ok)throw Error('Unable to load templates');return r.json()}).then(d=>{const root=document.getElementById('templates');root.textContent='';d.templates.forEach((t,i)=>{const h=document.createElement('h2');h.textContent='Template '+(i+1)+' — '+t.name;root.append(h);const table=document.createElement('table');table.innerHTML='<thead><tr><th>Meal type</th><th>Calories</th><th>Protein</th></tr></thead><tbody></tbody><tfoot></tfoot>';let c=0,p=0;for(const [name,cal,pro] of t.items){const row=table.tBodies[0].insertRow();[name,cal,pro+'g'].forEach(v=>row.insertCell().textContent=v);c+=cal;p+=pro}const row=table.tFoot.insertRow();['Total',c.toLocaleString(),p+'g'].forEach(v=>row.insertCell().textContent=v);root.append(table)})}).catch(e=>document.getElementById('templates').textContent=e.message)</script><script>
+(() => {
+  const el = (tag, text) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const fmt = value => typeof value === 'number' && Number.isFinite(value)
+    ? value.toLocaleString('en-US', { maximumFractionDigits: 1 }) : '—';
+  const protein = value => typeof value === 'number' && Number.isFinite(value) ? fmt(value) + 'g' : '—';
+  const sum = (items, key) => items.every(item => typeof item[key] === 'number' && Number.isFinite(item[key]))
+    ? items.reduce((total, item) => total + item[key], 0) : null;
+  const group = (items, getKey) => {
+    const grouped = new Map();
+    for (const item of items) {
+      const key = getKey(item);
+      if (!grouped.has(key)) grouped.set(key, []);
+      grouped.get(key).push(item);
+    }
+    return grouped;
+  };
+  const title = value => String(value || 'Other').replace(/^./, letter => letter.toUpperCase());
+  function row(parent, values, header = false, className = '') {
+    const tr = el('tr');
+    if (className) tr.className = className;
+    values.forEach(value => {
+      const cell = el(header ? 'th' : 'td', value);
+      if (header) cell.scope = 'col';
+      tr.append(cell);
+    });
+    parent.append(tr);
+    return tr;
+  }
+  const foodAndPortion = (food, quantity) => [food, quantity].filter(Boolean).join(', ');
+  function trackerFoodLabel(item) {
+    const names = {
+      "Dave's Killer Bread White Bread Done Right, toasted": "Dave's toast",
+      "Low-calorie butter spray": "Butter spray",
+      "Baileys Original Irish Cream": "Baileys",
+      "Frozen wild blueberries": "Wild blueberries"
+    };
+    const name = item.displayFood ?? names[item.food] ?? item.food;
+    let quantity = String(item.displayQuantity ?? item.quantity ?? '')
+      .replace(/^Approximately\s+/i, '≈')
+      .replace(/^Unspecified portion \(provisionally about 1\/8 of a large appetizer\)$/i, '≈1/8')
+      .replace(/^Unspecified amount \(estimated (.+)\)$/i, '≈$1')
+      .replace(/^Splash \(estimated (.+)\)$/i, '≈$1')
+      .replace(/^1 drink, volume unspecified$/i, '')
+      .replace(/^(?:≈)?\d+ calories worth$/i, '')
+      .replace(/\btablespoons?\b/gi, 'tbsp')
+      .replace(/\bteaspoons?\b/gi, 'tsp')
+      .replace(/\b1 1\/4\b/g, '1¼')
+      .replace(/\b2\/3\b/g, '⅔')
+      .replace(/\b1\/2\b/g, '½')
+      .replace(/\b1\/8\b/g, '⅛')
+      .replace(/(\d)\s+g\b/g, '$1g');
+    if (item.food === 'Eggs') quantity = quantity.replace(/\s+large$/i, '');
+    if (item.food === 'Green olives') quantity = quantity.replace(/\s+olives$/i, '');
+    return foodAndPortion(name, quantity);
+  }
+  function trackerSections(entries) {
+    const sections = [];
+    for (const item of entries) {
+      const meal = String(item.meal || '').trim();
+      const label = item.group || (meal && !/^(snacks?|other|unspecified)$/i.test(meal) ? title(meal) : '');
+      const key = label ? String(item.groupId || label) : '';
+      const previous = sections[sections.length - 1];
+      if (key && previous?.key === key) previous.items.push(item);
+      else sections.push({ key, label, items: [item] });
+    }
+    return sections;
+  }
+  function renderTracker(root, data) {
+    if (!Array.isArray(data.entries)) throw Error('Invalid food log.');
+    if (!data.entries.length) { root.append(el('p', 'No food logged yet.')); return; }
+    const days = group(data.entries, entry => entry.date);
+    for (const date of [...days.keys()].sort().reverse()) {
+      const entries = days.get(date);
+      const article = el('article');
+      const parsedDate = new Date(date + 'T12:00:00Z');
+      const label = Number.isNaN(parsedDate.valueOf()) ? date : parsedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+      article.append(el('h2', label));
+      const table = el('table'), head = el('thead'), body = el('tbody'), foot = el('tfoot');
+      row(head, ['Food', 'Calories', 'Protein'], true);
+      for (const section of trackerSections(entries)) {
+        const groupedMeal = section.label && section.items.length > 1;
+        if (groupedMeal) row(body, [section.label, '', ''], false, 'meal-name');
+        for (const item of section.items) {
+          const tr = row(body, [trackerFoodLabel(item), fmt(item.calories), protein(item.protein)], false, 'food-entry');
+          tr.title = [foodAndPortion(item.food, item.quantity), item.estimated ? 'Estimated values' : '', item.notes].filter(Boolean).join(' · ');
+        }
+        if (groupedMeal) row(body, ['Subtotal', fmt(sum(section.items, 'calories')), protein(sum(section.items, 'protein'))], false, 'meal-subtotal');
+      }
+      row(foot, ['Daily total', fmt(sum(entries, 'calories')), protein(sum(entries, 'protein'))], false, 'daily-total');
+      table.append(head, body, foot);
+      article.append(table);
+      root.append(article);
+    }
+  }
+  function renderFood(root, data) {
+    if (!Array.isArray(data.items)) throw Error('Invalid food inventory.');
+    if (!data.items.length) { root.append(el('p', 'No foods added yet.')); return; }
+    for (const [category, items] of group(data.items, item => item.category || 'Other')) {
+      const article = el('article');
+      const table = el('table'), head = el('thead'), body = el('tbody');
+      row(head, [title(category), 'On hand', 'Calories / serving', 'Protein / serving'], true);
+      for (const item of items) row(body, [foodAndPortion(item.food, item.serving), item.onHand ?? '—', fmt(item.calories), protein(item.protein)]);
+      table.append(head, body);
+      article.append(table);
+      root.append(article);
+    }
+  }
+  const pages = {
+    tracker: ['food-log.json', renderTracker],
+    food: ['food-inventory.json', renderFood]
+  };
+  let request = 0;
+  async function refresh() {
+    const page = location.hash.slice(1);
+    if (!Object.hasOwn(pages, page)) return;
+    const root = document.getElementById(page + '-page');
+    const [file, render] = pages[page];
+    const token = ++request;
+    if (!root.hasChildNodes()) root.textContent = 'Loading…';
+    try {
+      const response = await fetch('./' + file, { cache: 'no-cache' });
+      if (!response.ok) throw Error('Unable to load ' + page + '.');
+      const data = await response.json();
+      if (token !== request) return;
+      const content = document.createDocumentFragment();
+      render(content, data);
+      root.replaceChildren(content);
+    } catch (error) {
+      if (token === request) root.textContent = error.message;
+    }
+  }
+  window.addEventListener('hashchange', refresh);
+  window.addEventListener('focus', refresh);
+  refresh();
+})();
+</script></body></html>

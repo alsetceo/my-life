@@ -1,0 +1,85 @@
+{
+  "categories": [
+    {
+      "id": "hair",
+      "title": "Hair"
+    },
+    {
+      "id": "skincare",
+      "title": "Skincare"
+    },
+    {
+      "id": "body",
+      "title": "Body"
+    },
+    {
+      "id": "dental",
+      "title": "Dental"
+    },
+    {
+      "id": "exercise",
+      "title": "Exercise"
+    },
+    {
+      "id": "health",
+      "title": "Health"
+    },
+    {
+      "id": "manicure",
+      "title": "Manicure"
+    },
+    {
+      "id": "pedicure",
+      "title": "Pedicure"
+    },
+    {
+      "id": "tanning",
+      "title": "Tanning"
+    },
+    {
+      "id": "makeup",
+      "title": "Makeup"
+    },
+    {
+      "id": "lip",
+      "title": "Lip"
+    },
+    {
+      "id": "fragrance",
+      "title": "Fragrance"
+    },
+    {
+      "id": "clothing",
+      "title": "Clothes"
+    },
+    {
+      "id": "shoes",
+      "title": "Shoes"
+    },
+    {
+      "id": "accessories",
+      "title": "Accessories"
+    },
+    {
+      "id": "jewelry",
+      "title": "Jewelry"
+    },
+    {
+      "id": "bags",
+      "title": "Bags"
+    },
+    {
+      "id": "essentials",
+      "title": "Essentials"
+    },
+    {
+      "id": "catchall",
+      "title": "After the move"
+    },
+    {
+      "id": "discontinued",
+      "title": "Discontinued"
+    }
+  ],
+  "items": {}
+}

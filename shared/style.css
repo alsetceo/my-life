@@ -1,0 +1,201 @@
+/* Shared interface tokens and controls for My Life. */
+:root{
+  --surface:#fff; --text:#242424; --muted:#666; --line:#eee;
+  --border:#e3e3e3; --divider:#ddd; --input-bg:#f2f2f2; --focus:#757575;
+  --body-size:12px; --body-leading:1.55; --heading-size:1.6rem; --subheading-size:0.95rem;
+  --control-size:0.65rem; --control-radius:0.3rem; --panel-radius:0.8rem;
+}
+*{box-sizing:border-box}
+body{margin:0;font:var(--body-size)/var(--body-leading) system-ui;color:var(--text);background:var(--surface)}
+h1{font-size:var(--heading-size);line-height:1.2}
+h2{font-size:var(--subheading-size)}
+input,select,button,textarea{font:inherit;font-size:var(--control-size);padding:0.45rem;border:1px solid transparent;border-radius:var(--control-radius);background:var(--input-bg);color:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:0.1rem solid var(--focus);outline-offset:0.1rem}
+select{appearance:none;padding-inline:0.45rem 1.45rem;background-image:none}
+.select-wrap{position:relative;display:inline-flex;max-width:100%}
+.select-wrap::after{content:"";position:absolute;right:0.6625rem;top:calc(50% + 1px);box-sizing:border-box;width:0.225rem;height:0.225rem;border-right:1px solid var(--text);border-bottom:1px solid var(--text);transform:translateY(-75%) rotate(45deg);pointer-events:none}
+.select-wrap select{max-width:100%}
+button{cursor:pointer}
+.page{max-width:76.4rem;margin:auto;padding:1.6rem clamp(1.2rem,4vw,3.2rem) 2.4rem}
+.page-header{margin-bottom:1.2rem}
+.page h1{margin:0}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line)}
+@media(max-width:496px){.page{padding:1.4rem 1.2rem 2rem}}
+
+/* Dashboard and weekly calendar. */
+:where(body.dashboard) h2{line-height:1.3;margin:0 0 0.6rem}
+:where(body.dashboard) .dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.9rem}
+:where(body.dashboard) .panel{min-width:0;padding:0.8rem;border:1px solid var(--border);border-radius:var(--panel-radius);background:var(--surface)}
+:where(body.dashboard) .library-list,:where(body.dashboard) .task-list,:where(body.dashboard) .day-items{list-style:none;padding:0;margin:0}
+:where(body.dashboard) .library-list li,:where(body.dashboard) .task-list li{border-top:1px solid var(--line)}
+:where(body.dashboard) .library-list li{min-height:2.1rem;display:flex;align-items:center}
+:where(body.dashboard) .library-list a{display:flex;align-items:center;justify-content:space-between;gap:0.6rem;width:100%;min-height:2.1rem;color:inherit;text-decoration:none}
+:where(body.dashboard) .library-list a::after{content:"→";color:#777}
+:where(body.dashboard) .library-list a:hover{text-decoration:underline}
+:where(body.dashboard) .library-list a:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
+:where(body.dashboard) .library-list .unavailable{color:#777}
+:where(body.dashboard) .task-list li{padding:0.55rem 0}
+:where(body.dashboard) .task-list li:last-child{padding-bottom:0}
+:where(body.dashboard) .task-title{font-weight:500}
+:where(body.dashboard) .task-details{margin:4px 0 0;color:var(--muted)}
+:where(body.dashboard) .weekly{margin-top:1.4rem}
+:where(body.dashboard) .week-scroll{overflow-x:auto;border-top:1px solid #e9e9e9;border-bottom:1px solid #e9e9e9}
+:where(body.dashboard) .week-scroll:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
+:where(body.dashboard) .week-grid{--hour-height:2.625rem;display:grid;grid-template-columns:3.2rem repeat(7,minmax(0,1fr));min-width:42rem}
+:where(body.dashboard) .week-corner,:where(body.dashboard) .day-heading{min-height:1.8rem;border-bottom:1px solid #e9e9e9}
+:where(body.dashboard) .day-heading{margin:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;border-left:1px solid #f0f0f0;padding:4px}
+:where(body.dashboard) .time-gutter{position:relative;margin:0;min-width:0}
+:where(body.dashboard) .time-label{position:absolute;right:0.45rem;font-size:11px;color:#777;line-height:1;padding-top:4px;white-space:nowrap}
+:where(body.dashboard) .day-column{position:relative;min-width:0;border-left:1px solid #f0f0f0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--hour-height) - 1px),#f0f0f0 calc(var(--hour-height) - 1px),#f0f0f0 var(--hour-height))}
+:where(body.dashboard) .time-block{position:absolute;left:1px;right:1px;border-radius:2px;border-left:3px solid var(--event-color);background:color-mix(in srgb,var(--event-color) 24%,white);padding:4px 4px;overflow:hidden;color:#353535;font-size:11px;line-height:1.1}
+:where(body.dashboard) .block-title{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(body.dashboard) .block-time{display:block;margin-top:0;color:var(--muted);font-size:10px;white-space:nowrap}
+:where(body.dashboard) #error{margin-top:1rem;color:#9a3333}
+@media(max-width:496px){
+:where(body.dashboard) .dashboard-grid{grid-template-columns:1fr;gap:0.7rem}
+}
+:where(body.dashboard) .short-block{display:flex;align-items:center}
+:where(body.dashboard) .time-block.has-previous{border-top:1px solid var(--surface);border-top-left-radius:0;border-top-right-radius:0}
+:where(body.dashboard) .time-block.has-next{border-bottom-left-radius:0;border-bottom-right-radius:0}
+
+/* Wishlist layout and item editor. */
+:where(body.wishlist) .core-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.9rem}
+:where(body.wishlist) .list-card{display:flex;flex-direction:column;min-width:0;min-height:9.2rem;padding:0.8rem;border:1px solid var(--border);border-radius:var(--panel-radius);background:var(--surface)}
+:where(body.wishlist) .list-title{margin:0 0 0.4rem;line-height:1.3}
+:where(body.wishlist) .items{list-style:none;margin:0;padding:0;flex:1;min-height:2.3rem}
+:where(body.wishlist) .item{display:flex;align-items:center;min-height:2.1rem;gap:0.4rem;border-bottom:1px solid var(--line);padding:4px 0;position:relative}
+:where(body.wishlist) .item:first-child{border-top:1px solid var(--line)}
+:where(body.wishlist) .item-name{flex:1;min-width:0;overflow-wrap:anywhere}
+:where(body.wishlist) .drag-handle{cursor:grab;width:1.2rem;height:24px;flex:0 0 1.2rem;border:0;padding:0;background:transparent;display:grid;place-items:center;color:#777}
+:where(body.wishlist) .drag-handle:hover{background:var(--input-bg)}
+:where(body.wishlist) .drag-handle:active{cursor:grabbing}
+:where(body.wishlist) .grip{display:grid;grid-template-columns:repeat(2,0.1rem);grid-template-rows:repeat(3,0.1rem);gap:0.15rem;pointer-events:none}
+:where(body.wishlist) .grip i{width:0.1rem;height:0.1rem;background:currentColor;border-radius:50%}
+:where(body.wishlist) .tag{border:0;flex-shrink:0;border-radius:999px;padding:0.2rem 8px;line-height:1.35;white-space:nowrap}
+:where(body.wishlist) .tag.priority{background:#f8edce;color:#805a18}
+:where(body.wishlist) .tag.purchased{background:#e5f1e8;color:#326345}
+:where(body.wishlist) .tag.stocked{background:#e4edf7;color:#355d85}
+:where(body.wishlist) .add-form{display:flex;gap:0.4rem;margin-top:0.6rem}
+:where(body.wishlist) .add-form input{min-width:0;width:100%;flex:1}
+:where(body.wishlist) .add-form input::placeholder{color:#777}
+:where(body.wishlist) .add-button{display:grid;place-items:center;width:1.85rem;flex:0 0 1.85rem;padding:0;font-size:0.95rem;line-height:1}
+:where(body.wishlist) .add-button:hover,:where(body.wishlist) .menu-actions button:hover{background:var(--line)}
+:where(body.wishlist) #catch-all{margin-top:0.9rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.9rem}
+:where(body.wishlist) #catch-all .list-card{min-height:128px}
+:where(body.wishlist) .list-card.drop-target{border-color:var(--focus)}
+:where(body.wishlist) .item.dragging{opacity:0.4}
+:where(body.wishlist) .item.drop-before::before,:where(body.wishlist) .item.drop-after::after{content:"";height:0.1rem;background:var(--focus);position:absolute;left:0;right:0}
+:where(body.wishlist) .item.drop-before::before{top:0}
+:where(body.wishlist) .item.drop-after::after{bottom:0}
+:where(body.wishlist) #notice{margin:0 0 0.8rem}
+:where(body.wishlist) dialog{width:min(336px,calc(100vw - 1.6rem));border:1px solid var(--border);border-radius:var(--panel-radius);padding:1.2rem;color:inherit;background:var(--surface)}
+:where(body.wishlist) dialog::backdrop{background:#0003}
+:where(body.wishlist) .dialog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem}
+:where(body.wishlist) .dialog-header h2{margin:0}
+:where(body.wishlist) .close-button{background:transparent;border:0;font-size:1.2rem;line-height:1;width:1.4rem;height:1.4rem;padding:0;color:var(--muted)}
+:where(body.wishlist) #item-editor label{display:block;font-size:0.65rem;margin:0.6rem 0 4px}
+:where(body.wishlist) #item-editor input,:where(body.wishlist) #item-editor select,:where(body.wishlist) #item-editor .select-wrap,:where(body.wishlist) #item-editor textarea{width:100%}
+:where(body.wishlist) #item-editor textarea{resize:vertical;display:block}
+:where(body.wishlist) .note-dot{width:6px;height:6px;border-radius:50%;background:#888;flex:0 0 6px}
+:where(body.wishlist) .menu-actions{display:flex;gap:0.4rem;margin-top:0.8rem}
+:where(body.wishlist) .menu-actions button:disabled{opacity:0.4;cursor:default}
+:where(body.wishlist) .dialog-footer{display:flex;justify-content:space-between;gap:0.6rem;align-items:center;margin-top:1.2rem}
+:where(body.wishlist) .delete-button{background:transparent;padding-inline:0}
+:where(body.wishlist) .primary-button{background:var(--text);color:var(--surface);padding-inline:16px}
+:where(body.wishlist) .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:752px){
+:where(body.wishlist) .core-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:496px){
+:where(body.wishlist) .core-grid{grid-template-columns:1fr;gap:0.7rem}
+:where(body.wishlist) .list-card{min-height:7.2rem}
+:where(body.wishlist) #catch-all{margin-top:0.7rem;grid-template-columns:1fr;gap:0.7rem}
+}
+
+/* Shared language-library layout. */
+body.vocabulary{--vocab-column-width:50%}
+body.vocabulary[data-language="he"]{--vocab-column-width:33.333333%}
+:where(body.vocabulary) header{padding:16px max(4.8%,1.2rem);border-bottom:1px solid var(--divider);display:flex;justify-content:space-between;gap:0.6rem;background:white}
+:where(body.vocabulary) a{color:var(--text);text-decoration:none}
+:where(body.vocabulary) header a{font-weight:700}
+:where(body.vocabulary) .layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:76.4rem;margin:auto;padding-inline:clamp(1.2rem,4vw,3.2rem)}
+:where(body.vocabulary) aside{padding:1.2rem;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--divider)}
+:where(body.vocabulary) aside a{display:block;padding:0.2rem 0;font-size:0.7rem}
+:where(body.vocabulary) summary{cursor:pointer;font-weight:600;padding:0.4rem 0}
+:where(body.vocabulary) main{padding:1.6rem clamp(1.6rem,3.2vw,2.4rem);max-width:800px;width:100%}
+:where(body.vocabulary) .toolbar{display:flex;gap:0.6rem;flex-wrap:wrap}
+:where(body.vocabulary) input{flex:1;min-width:144px}
+:where(body.vocabulary) table{background:white}
+:where(body.vocabulary) td,:where(body.vocabulary) th{text-align:left;padding:8px 0.7rem;width:var(--vocab-column-width)}
+:where(body.vocabulary) th{background:#eeeeee}
+:where(body.vocabulary) small{color:var(--muted)}
+:where(body.vocabulary) .sectionhead{display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap}
+:where(body.vocabulary) .hiddenword{color:transparent;cursor:pointer;background:var(--line)}
+:where(body.vocabulary) .hiddenword.revealed{color:inherit;background:white}
+:where(body.vocabulary) #error{color:#a22}
+@media(max-width:560px){
+:where(body.vocabulary) .layout{display:block;padding-inline:0}
+:where(body.vocabulary) aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--divider)}
+:where(body.vocabulary) main{padding:0.9rem 1.4rem}
+:where(body.vocabulary) aside{padding-inline:1.4rem}
+:where(body.vocabulary) header{flex-wrap:wrap}
+}
+:where(body.vocabulary) summary{list-style:none;display:flex;align-items:baseline;gap:0.3rem}
+:where(body.vocabulary) summary::-webkit-details-marker{display:none}
+:where(body.vocabulary) summary::before{content:"+";font-size:0.7rem;font-weight:400;flex:0 0 0.6rem;text-align:center;line-height:inherit}
+:where(body.vocabulary) details[open]>summary::before{content:"−"}
+:where(body.vocabulary) a:hover{text-decoration:underline}
+:where(body.vocabulary) .count{color:#777;font-weight:400;font-size:0.85em;white-space:nowrap}
+:where(body.vocabulary) aside a{padding-left:0.9rem}
+:where(body.vocabulary) #content>h1{margin:1.2rem 0 0.4rem}
+:where(body.vocabulary) #content>h1+p{margin:0}
+:where(body.vocabulary) #content>h2{margin:1.4rem 0 0.3rem;line-height:1.3}
+:where(body.vocabulary) .home-progress{margin:0.7rem 0 0.9rem;padding:0.8rem;border:1px solid var(--border);border-radius:var(--panel-radius);background:var(--surface)}
+:where(body.vocabulary) .progress-caption{display:flex;justify-content:space-between;align-items:baseline;gap:0.6rem;margin-bottom:0.4rem;color:#0d0d0d;font-size:0.8rem;font-weight:400;line-height:1.2rem;font-variant-numeric:tabular-nums}
+:where(body.vocabulary) .progress-caption span:last-child{font-weight:600;color:#0d0d0d}
+:where(body.vocabulary) .home-progress progress{display:block;width:100%;height:0.4rem;border:0;border-radius:0.3rem;background:#f0f0f0;accent-color:#32916c;overflow:hidden;appearance:none}
+:where(body.vocabulary) .home-progress progress::-webkit-progress-bar{background:#f0f0f0;border-radius:0.3rem}
+:where(body.vocabulary) .home-progress progress::-webkit-progress-value{background:#32916c;border-radius:0.3rem}
+:where(body.vocabulary) .home-progress progress::-moz-progress-bar{background:#32916c;border-radius:0.3rem}
+:where(body.vocabulary) .home-progress .progress-note{margin:0.4rem 0 0;color:#5d5d5d;font-size:0.7rem;font-weight:400;line-height:16px}
+:where(body.vocabulary) .home-progress+p{margin:0}
+:where(body.vocabulary) #search{background:var(--input-bg);border:1px solid transparent}
+
+/* Nutrition retains its existing table scale. */
+body.nutrition{--body-size:14px;--body-leading:normal;--heading-size:22px;--subheading-size:16px}
+:where(body.nutrition) header{padding:18px 28px;border-bottom:1px solid var(--divider);font-weight:650}
+:where(body.nutrition) main{max-width:960px;margin:auto;padding:24px}
+:where(body.nutrition) h1{line-height:normal}
+:where(body.nutrition) h2{margin:24px 0 8px}
+:where(body.nutrition) td,:where(body.nutrition) th{padding:9px 6px;text-align:left}
+:where(body.nutrition) td:not(:first-child),:where(body.nutrition) th:not(:first-child){text-align:right}
+:where(body.nutrition) tfoot{font-weight:650}
+:where(body.nutrition) th{color:var(--muted);font-weight:500}
+:where(body.nutrition) header{position:fixed;top:0;left:0;right:0;width:100%;height:58px;border-bottom:1px solid var(--divider);background:var(--surface);z-index:10}
+:where(body.nutrition) aside{position:fixed;top:58px;bottom:0;left:0;width:200px;border-right:1px solid var(--divider);padding:12px}
+:where(body.nutrition) aside a{display:block;padding:10px 16px;color:inherit;text-decoration:none;border-radius:6px;margin-bottom:4px}
+:where(body.nutrition) aside a.active{background:#f0f0f0;font-weight:600}
+:where(body.nutrition) main{margin-left:200px;max-width:960px;padding-top:82px}
+@media(max-width:600px){
+:where(body.nutrition) header{position:static;width:auto;height:auto}
+:where(body.nutrition) aside{position:static;width:auto;display:flex;border-right:0;border-bottom:1px solid var(--divider)}
+:where(body.nutrition) main{margin-left:0;padding:16px}
+}
+:where(body.nutrition) #tracker-page h2,:where(body.nutrition) #food-page h2{margin:24px 0 8px}
+:where(body.nutrition) #tracker-page article:first-child h2,:where(body.nutrition) #food-page article:first-child h2{margin-top:12px}
+:where(body.nutrition) #tracker-page article+article{margin-top:28px}
+:where(body.nutrition) #tracker-page th,:where(body.nutrition) #food-page th{font-weight:600;color:var(--text)}
+:where(body.nutrition) #tracker-page .meal-subtotal td,:where(body.nutrition) #tracker-page .daily-total td{font-weight:600}
+:where(body.nutrition) #tracker-page .daily-total td{border-bottom:0}
+:where(body.nutrition) #tracker-page td:not(:first-child),:where(body.nutrition) #food-page td:not(:first-child){white-space:nowrap}
+:where(body.nutrition) #tracker-page th:first-child,:where(body.nutrition) #food-page th:first-child{width:55%}
+:where(body.nutrition) #tracker-page th,:where(body.nutrition) #tracker-page td,:where(body.nutrition) #food-page th,:where(body.nutrition) #food-page td{padding:9px 6px}
+:where(body.nutrition) #tracker-page th:first-child{width:64%}
+:where(body.nutrition) #tracker-page th:nth-child(2),:where(body.nutrition) #tracker-page th:nth-child(3){width:18%}
+:where(body.nutrition) #tracker-page .food-entry td{font-size:13px}
+:where(body.nutrition) #tracker-page .meal-name td,:where(body.nutrition) #tracker-page .meal-subtotal td,:where(body.nutrition) #tracker-page .daily-total td{font-weight:500}
+@media(max-width:600px){
+:where(body.nutrition) aside{overflow-x:auto}
+:where(body.nutrition) aside a{white-space:nowrap;padding:10px 12px}
+}
