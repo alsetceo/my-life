@@ -13,4 +13,4 @@ Personal dashboard and libraries, served by GitHub Pages from this repository.
 - `admin/`: monthly and yearly subscriptions and recurring purchases, with an autoship indicator. Entries are stored in `alsetceo/library-data/admin.json`.
 - `finance/` and `routines/`: intentionally blank pending planning.
 
-The old repositories are preserved during migration. Cats has not yet been implemented.
+The old repositories are preserved during migration. Cats contains individual dental statuses and notes, saved in `alsetceo/library-data/cats.json`.
